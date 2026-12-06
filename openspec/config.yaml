@@ -1,0 +1,52 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
+context: |
+  Refactoring a Premier League simulator into a modular monolith.
+  Read openspec/docs/plan.md, architecture.md and decisions.md before proposing a change.
+  The backlog is in openspec/docs/backlog; one story becomes one change when it is started.
+  The frontend is not modified and its REST/STOMP contract is frozen (architecture.md).
+  Never edit Flyway migrations V1-V6; add new versions.
+  Write artifacts and documentation in English.
+  Sources of truth: openspec/specs for behaviour, code and tests for the current structure,
+  architecture.md for the target structure, decisions.md for agreed choices, plan.md and the backlog for order of work.
+  If code, specs and documents contradict each other, do not resolve it yourself - ask the user.
+  Differences between the current code and the target architecture are expected; closing them is the refactoring.
+
+rules:
+  proposal:
+    - Name the backlog story the change implements
+    - State what is out of scope
+  tasks:
+    - Do not assign tasks to the author in advance; the learning-output-style plugin decides during implementation
+    - Keep the application runnable after the change
+    - End with a task that updates openspec/docs - mark the story done in the backlog, update the epic status in plan.md, and correct architecture.md or decisions.md if the change affects them
